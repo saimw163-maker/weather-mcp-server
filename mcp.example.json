@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "weather-kotlin": {
+      "command": "/absolute/path/to/weather-mcp/build/install/weather-mcp-server/bin/weather-mcp-server",
+      "args": [],
+      "cwd": "/absolute/path/to/weather-mcp"
+    }
+  }
+}

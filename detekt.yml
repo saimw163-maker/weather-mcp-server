@@ -1,0 +1,35 @@
+# Detekt configuration. See https://detekt.dev/docs/introduction/configuration
+# Builds on top of the default config (buildUponDefaultConfig = true).
+
+build:
+  maxIssues: 0
+
+config:
+  validation: true
+
+style:
+  MagicNumber:
+    # Cache TTLs, timeouts and retry counts are declared as named constants/defaults
+    # in AppConfig and service fields; ignore common numeric literal cases.
+    ignorePropertyDeclaration: true
+    ignoreNamedArgument: true
+  MaxLineLength:
+    maxLineLength: 140
+    # Test fixtures contain long inline JSON responses that are not worth wrapping.
+    excludes: ['**/test/**']
+  ReturnCount:
+    # Early returns for error/fallback paths are the intended style
+    # (e.g. McpServer.handleWeatherCall).
+    max: 3
+
+complexity:
+  LongMethod:
+    threshold: 80
+
+exceptions:
+  TooGenericExceptionCaught:
+    # runCatching { ... } with fallback sources is the intended resilience pattern.
+    active: false
+  TooGenericExceptionThrown:
+    # Mock engines in tests deliberately throw generic RuntimeExceptions.
+    excludes: ['**/test/**']
